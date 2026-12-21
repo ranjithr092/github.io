@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNG vs JPEG for Screenshots | Interactive Compression Test</title>
+<meta name="description" content="Compare a PNG with a JPEG at different quality levels. Inspect small text at 4×, count altered pixels and download both test images. Runs locally in your browser.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/screenshot-test.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142d35;font:17px/1.58 system-ui,sans-serif}main,header,footer{width:min(1060px,91%);margin:auto}header,footer{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #c7d2cf;font-size:.9rem}footer{border:0;border-top:1px solid #c7d2cf;margin-top:44px;color:#425760;flex-wrap:wrap}a{color:#00685f;text-underline-offset:4px}a:hover{color:#903905}a:focus-visible,input:focus-visible{outline:3px solid #b64713;outline-offset:5px}h1,h2,h3{line-height:1.15;letter-spacing:-.035em}h1{font-size:clamp(2.25rem,5.3vw,4rem);max-width:18em;margin:0 0 16px}h2{font-size:1.6rem}h3{font-size:1.14rem;margin:0 0 14px}.kicker{font-size:.76rem;text-transform:uppercase;font-weight:750;letter-spacing:.13em;color:#00685f;margin:36px 0 12px}.lede{margin:0 0 26px;color:#41555d;max-width:69ch;font-size:1.1rem}.box{background:white;border:1px solid #cfdbd8;border-radius:16px;padding:clamp(16px,3vw,28px)}.controls,.figures,.stats,.steps{display:grid;gap:20px}.controls{grid-template-columns:1fr 1fr;align-items:center}.controls div{display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700}output{color:#00685f;font-variant-numeric:tabular-nums}input{accent-color:#007b6d;width:100%;margin:0;cursor:pointer;min-height:36px}.stats,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{border-top:1px solid #dbe2e0;padding-top:18px;margin:18px 0 22px}.stats label,.note,figcaption{font-size:.9rem;color:#475b63}.stats b{display:block;font-size:clamp(1.3rem,3vw,2rem);font-variant-numeric:tabular-nums;line-height:1.2}.figures{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}canvas{display:block;width:100%;aspect-ratio:2;background:#ebefef;border:1px solid #dce4e1;image-rendering:pixelated}figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 0}#readout{background:#e5f4ee;color:#113c39;border-radius:9px;padding:12px 15px;margin:20px 0 0}p{max-width:76ch}.note{margin:16px 0 0}.steps article{border-top:3px solid #04766c;padding-top:18px}.steps p{margin:0;font-size:1rem}summary{font-weight:700;cursor:pointer}details{margin:26px 0}details p{max-width:85ch}header span{font:600 .78rem ui-monospace,monospace;color:#526566}
+@media(max-width:700px){.controls,.figures,.steps{grid-template-columns:1fr}.controls{gap:6px}.stats{gap:12px;grid-template-columns:1fr 1fr}.stats div:last-child{grid-column:span 2}.stats b{font-size:1.38rem}.kicker{margin-top:24px}header span{display:none}}
+</style>
+</head>
+<body>
+<header><a href="./">← Ranjith R · Project portfolio</a><span>IMAGE LAB / 01</span></header>
+<main>
+<p class="kicker">An experiment you can repeat</p>
+<h1>What does JPEG do to small text?</h1>
+<p class="lede">Move the quality slider and watch the blue lettering and thin rules. Both files start with the same 640 × 360 test card. Your browser encodes them locally.</p>
+<section class="box" aria-label="Compression experiment">
+<div class="controls"><div><label for="quality">JPEG quality</label><output id="q" for="quality">75 / 100</output></div>
+<input type="range" id="quality" min="5" max="100" step="1" value="75" disabled></div>
+<div class="stats"><div><span>PNG file</span><b id="ps">—</b></div><div><span>JPEG file</span><b id="js">—</b></div><div><span>Pixels changed by JPEG</span><b id="pct">—</b></div></div>
+<div class="figures">
+<figure><canvas id="left" width="480" height="240" aria-label="Reference detail showing small blue text and thin lines"></canvas><figcaption>PNG reference <a id="saveP" download="test-card.png">Save PNG</a></figcaption></figure>
+<figure><canvas id="right" width="480" height="240" aria-label="Same detail after JPEG compression"></canvas><figcaption>JPEG result <a id="saveJ" download="test-card.jpg">Save JPEG</a></figcaption></figure>
+</div>
+<p id="readout" role="status">Preparing both images…</p>
+<p class="note">Each preview shows a 120 × 60 crop enlarged to 480 × 240 before fitting your screen. The file sizes and pixel count cover the full image. Downloads contain the full test card.</p>
+<noscript>Enable JavaScript for the interactive test. You can also repeat the procedure below in an image editor.</noscript>
+</section>
+<h2>How to read the results</h2>
+<p>Start at quality 25 and move up to 95. Look for colored fringes along the letters and pale speckles next to the dark rules. A change of one level in one color channel counts as a changed pixel, so a large percentage can still look fine. Even at 100, JPEG can change colors.</p>
+<p>For this kind of flat artwork, check the file sizes before assuming JPEG will save space. Try the comparison again with a photo in your own editor. A photograph has many more shades and textures, and the smaller format can change with the subject.</p>
+<details><summary>Method and limits</summary>
+<p>A canvas draws shapes, one-pixel lines and system text on an opaque background. The page encodes the same source as PNG and JPEG with the browser’s built-in encoder. The JPEG quality setting is the slider value divided by 100. Both files are decoded and compared at the same coordinates across 230,400 pixels. A pixel is counted once if any red, green or blue channel differs. File sizes use 1 kB = 1,000 bytes.</p>
+<p>The preview starts at x = 48 and y = 96. Its enlargement uses nearest-neighbor sampling. Browser codecs and installed fonts vary, so numbers can differ across devices. Compare settings in one browser first. This single card tests crisp interface graphics and does not measure the quality of a particular commercial encoder.</p></details>
+<h2>Repeat the test with your own screenshot</h2>
+<div class="steps">
+<article><h3>1. Look for artifacts</h3><p>Export the same frame twice without resizing. Use <a href="https://www.tryimager.com/guides/compare-two-images-for-compression-artifacts">TryImager’s guide to compression artifacts</a> to distinguish softened edges from a crop that shifted by a pixel.</p></article>
+<article><h3>2. Check the exact file</h3><p>Send a copy through your usual sharing app. Use the <a href="https://metadata.tryimager.com/image-hash-checker/">Metadata Survival image hash checker</a> on both copies. Different hashes mean the file bytes changed. A metadata edit alone can explain that.</p></article>
+<article><h3>3. Test larger text</h3><p>For a slide or a high-density screen, try <a href="https://clarityup4k.tryimager.com/use-case/screenshot">ClarityUp’s screenshot settings</a> on the original PNG. Inspect small characters such as 0 and O before using the result.</p></article>
+</div>
+<p class="note">I work on the three projects linked above. The experiment runs independently in this page and sends no images to those sites.</p>
+</main><footer>Ranjith R · December 2026 <a href="./">More practical tests</a></footer>
+<script>
+const byId = id => document.getElementById(id);
+const src = document.createElement('canvas');
+src.width=640;src.height=360;
+const ctx=src.getContext('2d');
+const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+const label=(str,x,y,font,color)=>{ctx.font=font;ctx.fillStyle=color;ctx.fillText(str,x,y)};
+rect(0,0,640,360,'#f4f6fa');
+rect(0,0,640,64,'#153240');
+label('SCREEN TEST     /     640 × 360',32,40,'bold 19px sans-serif','#ffffff');
+rect(32,82,576,170,'#ffffff');
+label('Aa 0O 1Il   8B',51,115,'bold 14px sans-serif','#003cc9');
+label('12 px   ·   123456',51,132,'12px monospace','#143345');
+for(let x=52;x<165;x+=4)rect(x,139,1,11,'#1d2935');
+for(let j=0;j<3;j++){for(let i=0;i<6;i++)rect(224+i*61,100+j*29,40,1+j,['#0857cd','#ea3e1e','#138466'][j])}
+label('Small text near saturated edges',52,199,'bold 22px sans-serif','#153240');
+label('Check each edge at the same zoom level.',52,226,'16px sans-serif','#435363');
+for(let i=0;i<8;i++)rect(32+72*i,272,72,56,['#092840','#135fb7','#007967','#00af99','#f7c655','#ff5e47','#b42c48','#4c257e'][i]);
+const quality=byId('quality'), note=byId('readout');
+const encode=(fmt,q)=>new Promise((ok,bad)=>src.toBlob(blob=>blob&&blob.type===fmt?ok(blob):bad(Error('Unavailable')),fmt,q));
+const draw=(image,id)=>{const c=byId(id).getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(image,48,96,120,60,0,0,480,240)};
+const raw=image=>{const clone=document.createElement('canvas');clone.width=640;clone.height=360;const c=clone.getContext('2d');c.drawImage(image,0,0);return c.getImageData(0,0,640,360).data};
+const kb=n=>(n/1000).toFixed(2)+' kB';
+let original,bytes,seq=0,oldURL;
+function failed(){note.textContent='This browser could not encode or compare both files. Try a current browser with canvas support.';quality.disabled=true;byId('saveJ').removeAttribute('href')}
+async function compare(){
+ const run=++seq,level=Number(quality.value);
+ byId('q').textContent=level+' / 100';
+ byId('saveJ').removeAttribute('href');
+ try{
+  const file=await encode('image/jpeg',level/100),image=await createImageBitmap(file);
+  if(run!==seq){image.close();return}
+  draw(image,'right');const p=raw(image);image.close();
+  let changed=0;
+  for(let n=0;n<p.length;n+=4)if(original[n]!==p[n]||original[n+1]!==p[n+1]||original[n+2]!==p[n+2])changed++;
+  byId('js').textContent=kb(file.size);byId('pct').textContent=(100*changed/(p.length/4)).toFixed(2)+'%';
+  const diff=file.size-bytes;
+  note.textContent=(diff===0?'Both files are the same size.':'The JPEG is '+kb(Math.abs(diff))+(diff>0?' larger':' smaller')+' than the PNG.')+' Color values changed at '+changed.toLocaleString('en-US')+' of 230,400 pixels.';
+  if(oldURL)URL.revokeObjectURL(oldURL);
+  oldURL=URL.createObjectURL(file);byId('saveJ').href=oldURL;byId('saveJ').download='test-card-q'+level+'.jpg';
+ }catch(e){if(run===seq)failed()}
+}
+async function start(){
+ const png=await encode('image/png'),ref=await createImageBitmap(png);
+ original=raw(ref);bytes=png.size;draw(ref,'left');ref.close();
+ byId('ps').textContent=kb(bytes);byId('saveP').href=URL.createObjectURL(png);
+ quality.addEventListener('input',compare);quality.disabled=false;await compare();
+}
+start().catch(failed);
+</script></body></html>
