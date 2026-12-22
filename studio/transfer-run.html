@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimate a heat transfer print run | Studio worksheets</title>
+<meta name="description" content="Work out how many sheets to prepare and how much of a two-tier energy allowance the press uses.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/transfer-run.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 09</small><h1>Estimate a heat transfer print run</h1><p>Work out how many sheets to prepare and how much of a two-tier energy allowance the press uses.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>Finished pieces needed</span><input type="number" min="1" max="100000" step="1" required value="75"><span role="alert"></span></label>
+<label><span>Spare pieces percent</span><input type="number" min="0" max="100" step="1" required value="8"><span role="alert"></span></label>
+<label><span>Transfers per sheet</span><input type="number" min="1" max="1000" step="1" required value="6"><span role="alert"></span></label>
+<label><span>Heating minutes per sheet</span><input type="number" min="0.1" max="240" step=".1" required value="2"><span role="alert"></span></label>
+<label><span>Warm-up minutes</span><input type="number" min="0" max="240" step="1" required value="10"><span role="alert"></span></label>
+<label><span>Average measured watts</span><input type="number" min="0" max="20000" step="1" required value="1200"><span role="alert"></span></label>
+<label><span>Lower tier kWh remaining</span><input type="number" min="0" max="100000" step=".01" required value="0.5"><span role="alert"></span></label>
+<label><span>Lower price per kWh</span><input type="number" min="0" max="10000" step=".001" required value="0.15"><span role="alert"></span></label>
+<label><span>Upper price per kWh</span><input type="number" min="0" max="10000" step=".001" required value="0.30"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>For a process that presses one sheet per cycle, 75 pieces plus 8% spares need 81 spaces. Fourteen sheets of six leave three unused. At an average 1200 watts for 38 minutes, the press uses 0.76 kWh. Use measured average power if the heater cycles. Recalculate if a single sheet takes multiple cycles.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>TryImager</small><p>Check the transfer stock instructions before you <a href="https://www.tryimager.com/tools/flip-image">mirror the artwork</a>. Test one asymmetric letter so you can detect an accidental second flip in the driver.</p></article>
+<article><small>ClarityUp 4K</small><p>Check the graphic at its final physical size with the <a href="https://clarityup4k.tryimager.com/use-case/print-300-dpi">print resolution guide</a>. Keep fine lettering in vector form if your workflow supports it.</p></article>
+<article><small>CalcNivo</small><p>Enter only the unused units in your current band. See <a href="https://www.calcnivo.com/guides/how-to-read-tiered-electricity-tariffs/">how tiered electricity prices work</a> if your bill lists several bands.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,p,s,t,w,v,b,l,h)=>{const pieces=Math.ceil(n*(100+p)/100),sheets=Math.ceil(pieces/s),m=sheets*t+w,e=m*v/60000,low=Math.min(e,b),high=e-low;return [sheets+' sheets to prepare',[['Pieces including spares',pieces],['Unused spaces',sheets*s-pieces],['Heated time',mins(m)],['Energy cost',fmt(low*l+high*h,3)]],[['Lower tier (kWh)',low],['Upper tier (kWh)',high]],'Estimate uses average draw across warm-up and use. It excludes fixed fees.']};</script>
+<script src="worksheet.js"></script></body></html>
