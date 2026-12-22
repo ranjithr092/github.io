@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a family photo scanning shift | Studio worksheets</title>
+<meta name="description" content="How many prints can you scan, check and file before the next person takes over?">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/scan-shift.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 01</small><h1>Plan a family photo scanning shift</h1><p>How many prints can you scan, check and file before the next person takes over?</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. You can restore the starting values at any time.</p>
+<div class="form"><label><span>Hours available</span><input type="number" min="0.25" max="12" step=".25" required value="3"><span role="alert"></span></label>
+<label><span>Minutes on breaks</span><input type="number" min="0" max="720" step="1" required value="15"><span role="alert"></span></label>
+<label><span>Setup minutes</span><input type="number" min="0" max="720" step="1" required value="12"><span role="alert"></span></label>
+<label><span>Seconds per scan</span><input type="number" min="1" max="3600" step="1" required value="45"><span role="alert"></span></label>
+<label><span>Seconds to label and check</span><input type="number" min="0" max="3600" step="1" required value="15"><span role="alert"></span></label>
+<label><span>Prints in the box</span><input type="number" min="1" max="100000" step="1" required value="240"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Measure a complete pass through ten prints, including turning each one over to read the back. Divide each timed stage by ten. With 180 minutes available and 27 minutes set aside, a one-minute cycle fits 153 prints. The estimate counts whole prints only.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>ClarityUp 4K</small><p>Keep the original scan unchanged. For faded prints, use the <a href="https://clarityup4k.tryimager.com/use-case/old-photos">old photo enlargement guide</a> on a separate copy and compare faces with the original.</p></article>
+<article><small>TryImager</small><p>Number the files in scan order. You can <a href="https://www.tryimager.com/image-to-pdf-converter">combine the review copies into a PDF</a> so relatives can annotate a page number without renaming masters.</p></article>
+<article><small>CalcNivo</small><p>When several people split a box, <a href="https://www.calcnivo.com/work-hours-calculator/">record the actual shifts and breaks</a> separately. Use the measured rate to plan the next box.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(h,b,s,t,l,n)=>{let m=Math.max(0,h*60-b-s),cap=Math.floor(m*60/(t+l)),done=Math.min(n,cap);return [done+' of '+n+' photos', [['Scanning time',mins(done*t/60)],['Checking and labelling',mins(done*l/60)],['Left in the box',n-done],['Shifts at this pace',cap?Math.ceil(n/cap):'No capacity']], [['Completed',done],['Remaining',n-done]],cap?'Put a divider after print '+done+' before packing the box.':'Allow more time or shorten setup before scheduling the first scan.']};</script>
+<script src="worksheet.js"></script></body></html>

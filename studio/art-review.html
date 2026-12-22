@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score two illustration proofs | Studio worksheets</title>
+<meta name="description" content="See when a clean outline outweighs a colour shift, and how strongly your review weights affect the winner.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/art-review.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 05</small><h1>Score two illustration proofs</h1><p>See when a clean outline outweighs a colour shift, and how strongly your review weights affect the winner.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. You can restore the starting values at any time.</p>
+<div class="form"><label><span>Line weight</span><input type="number" min="0" max="100" step="1" required value="50"><span role="alert"></span></label>
+<label><span>Colour weight</span><input type="number" min="0" max="100" step="1" required value="30"><span role="alert"></span></label>
+<label><span>Texture weight</span><input type="number" min="0" max="100" step="1" required value="20"><span role="alert"></span></label>
+<label><span>Lines A</span><input type="number" min="0" max="10" step="1" required value="9"><span role="alert"></span></label>
+<label><span>Colour A</span><input type="number" min="0" max="10" step="1" required value="6"><span role="alert"></span></label>
+<label><span>Texture A</span><input type="number" min="0" max="10" step="1" required value="8"><span role="alert"></span></label>
+<label><span>Lines B</span><input type="number" min="0" max="10" step="1" required value="7"><span role="alert"></span></label>
+<label><span>Colour B</span><input type="number" min="0" max="10" step="1" required value="9"><span role="alert"></span></label>
+<label><span>Texture B</span><input type="number" min="0" max="10" step="1" required value="7"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Hide file names and view both proofs at the intended display size. Give each criterion a score from 0 to 10. Each total is the sum of score times weight divided by the sum of the weights. In the example, proof A scores 7.90 and B scores 7.60. Swapping the first two weights reverses the order.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>ClarityUp 4K</small><p>Choose an outline, a flat fill and a shaded area from the same drawing. The <a href="https://clarityup4k.tryimager.com/use-case/anime">line art enlargement guide</a> explains why thin strokes deserve their own review.</p></article>
+<article><small>TryImager</small><p>To make colour scores repeatable, <a href="https://www.tryimager.com/image-color-picker">sample the same flat patch</a> on both exports. Avoid edge pixels where antialiasing blends colours.</p></article>
+<article><small>CalcNivo</small><p>To include a fourth criterion such as lettering, <a href="https://www.calcnivo.com/weighted-average-calculator/">calculate a weighted score</a> for each proof using the same extra weight.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(l,c,t,a,b,d,e,f,g)=>{const n=l+c+t;if(!n)return ['Set a positive weight',[],[],'Choose at least one review criterion.'];const x=(l*a+c*b+t*d)/n,y=(l*e+c*f+t*g)/n;return [x===y?'Tied scores':(x>y?'Proof A':'Proof B')+' leads by '+fmt(Math.abs(x-y)),[['Line share',fmt(100*l/n)+'%'],['Colour share',fmt(100*c/n)+'%'],['Texture share',fmt(100*t/n)+'%']],[['Proof A out of 10',x],['Proof B out of 10',y]],'Swap the first two weights to test whether your choice depends on the brief.']};</script>
+<script src="worksheet.js"></script></body></html>

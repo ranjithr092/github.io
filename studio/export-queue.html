@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schedule a batch of image exports | Studio worksheets</title>
+<meta name="description" content="Estimate when sequential batches finish, including review breaks and a reserve for retries.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/export-queue.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 06</small><h1>Schedule a batch of image exports</h1><p>Estimate when sequential batches finish, including review breaks and a reserve for retries.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. You can restore the starting values at any time.</p>
+<div class="form"><label><span>Image count</span><input type="number" min="1" max="100000" step="1" required value="96"><span role="alert"></span></label>
+<label><span>Images per batch</span><input type="number" min="1" max="10000" step="1" required value="12"><span role="alert"></span></label>
+<label><span>Measured seconds per image</span><input type="number" min="0.1" max="3600" step=".1" required value="8"><span role="alert"></span></label>
+<label><span>Setup seconds per batch</span><input type="number" min="0" max="3600" step="1" required value="15"><span role="alert"></span></label>
+<label><span>Review minutes per batch</span><input type="number" min="0" max="120" step=".1" required value="2"><span role="alert"></span></label>
+<label><span>Retry allowance percent</span><input type="number" min="0" max="100" step="1" required value="10"><span role="alert"></span></label>
+<label><span>Minutes until deadline</span><input type="number" min="0" max="100000" step="1" required value="50"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Time a small batch on the same device with the intended settings. Exclude setup and review from that sample. At eight seconds per image, 96 images take 12.8 minutes of processing. Eight review passes add another 16 minutes. The reserve applies to processing alone. No two batches overlap.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>ClarityUp 4K</small><p>Check the <a href="https://clarityup4k.tryimager.com/use-case/batch-upscaler">batch enlargement workflow</a> before choosing the group size. Try a smaller group if the browser struggles to save the ZIP.</p></article>
+<article><small>TryImager</small><p>After unpacking, <a href="https://www.tryimager.com/image-optimization">inspect one representative web image</a> to catch unnecessarily heavy exports before you repeat the run.</p></article>
+<article><small>CalcNivo</small><p>For a delivery window that crosses midnight, <a href="https://www.calcnivo.com/time-duration-calculator/">measure the time between the two clocks</a> and enter the available minutes here.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,b,s,o,r,p,d)=>{const batches=Math.ceil(n/b),render=n*s/60,setup=o*batches/60,review=batches*r,retry=render*p/100,total=render+setup+review+retry;return [mins(total)+' planned',[['Batches',batches],['Last batch',n%b||b],['Deadline buffer',mins(d-total)]],[['Processing (min)',render],['Setup (min)',setup],['Review (min)',review],['Retries (min)',retry]],total>d?'Split the handoff or start earlier.':'Review the last batch before the buffer runs out.']};</script>
+<script src="worksheet.js"></script></body></html>

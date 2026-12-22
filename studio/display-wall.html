@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lay out a multi-screen panorama | Studio worksheets</title>
+<meta name="description" content="Find the canvas size, seam positions and operating cost for a wall of identical displays.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/display-wall.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 02</small><h1>Lay out a multi-screen panorama</h1><p>Find the canvas size, seam positions and operating cost for a wall of identical displays.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>Screens across</span><input type="number" min="1" max="12" step="1" required value="3"><span role="alert"></span></label>
+<label><span>Screens down</span><input type="number" min="1" max="12" step="1" required value="1"><span role="alert"></span></label>
+<label><span>Width per screen in px</span><input type="number" min="1" max="16000" step="1" required value="1920"><span role="alert"></span></label>
+<label><span>Height per screen in px</span><input type="number" min="1" max="16000" step="1" required value="1080"><span role="alert"></span></label>
+<label><span>Watts per display</span><input type="number" min="0" max="2000" step=".1" required value="38"><span role="alert"></span></label>
+<label><span>Hours per day</span><input type="number" min="0" max="24" step=".1" required value="8"><span role="alert"></span></label>
+<label><span>Days running</span><input type="number" min="1" max="366" step="1" required value="30"><span role="alert"></span></label>
+<label><span>Price per kWh</span><input type="number" min="0" max="1000" step=".001" required value="0.20"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Three 1920-pixel screens need 5760 pixels across. The seams fall at 1920 and 3840. Use the native panel resolution with no overscan. The calculation assumes equal panels, no bezel compensation and a flat energy price. It excludes the computer and standby power.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>TryImager</small><p>Use the screen count as the column and row count when you <a href="https://www.tryimager.com/tools/image-splitter">split a panorama into tiles</a>. Put a row and column number in every filename.</p></article>
+<article><small>ClarityUp 4K</small><p>If a tile looks soft, check the <a href="https://clarityup4k.tryimager.com/use-case/wallpaper">wallpaper scaling guide</a> and the display’s fit mode before resizing it again.</p></article>
+<article><small>CalcNivo</small><p>For a full running budget, <a href="https://www.calcnivo.com/electricity-cost-calculator/">estimate electricity use</a> for the player and speakers as separate loads and add them to the panel cost.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(c,r,w,h,p,t,d,k)=>{let e=c*r*p*t*d/1000;return [c*w+' × '+r*h+' px',[['Vertical cuts in px',cuts(c,w)],['Horizontal cuts in px',cuts(r,h)],['Energy',fmt(e)+' kWh'],['Energy charge',fmt(e*k)]],[['One display (kWh)',e/(r*c)],['Other displays (kWh)',e-e/(r*c)]],'Each tile is '+w+' × '+h+' pixels. Leave faces and small type clear of the cuts.']};</script>
+<script src="worksheet.js"></script></body></html>
