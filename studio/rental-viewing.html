@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two rental viewings | Studio worksheets</title>
+<meta name="description" content="Account for recurring fees, the cost of getting to work and one-time charges alongside your viewing photos.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/rental-viewing.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 04</small><h1>Compare two rental viewings</h1><p>Account for recurring fees, the cost of getting to work and one-time charges alongside your viewing photos.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>Months to compare</span><input type="number" min="1" max="120" step="1" required value="12"><span role="alert"></span></label>
+<label><span>Monthly rent A</span><input type="number" min="0" max="1000000" step=".01" required value="1250"><span role="alert"></span></label>
+<label><span>Fees and travel per month A</span><input type="number" min="0" max="1000000" step=".01" required value="180"><span role="alert"></span></label>
+<label><span>Nonrefundable move-in cost A</span><input type="number" min="0" max="1000000" step=".01" required value="300"><span role="alert"></span></label>
+<label><span>Monthly rent B</span><input type="number" min="0" max="1000000" step=".01" required value="1320"><span role="alert"></span></label>
+<label><span>Fees and travel per month B</span><input type="number" min="0" max="1000000" step=".01" required value="90"><span role="alert"></span></label>
+<label><span>Nonrefundable move-in cost B</span><input type="number" min="0" max="1000000" step=".01" required value="720"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>The first rental costs 20 more per month after travel but saves 420 at move-in. Change the term from 12 months to 21 to see the tie. Leave refundable deposits out of these costs and record cash needed at signing separately. The figures assume constant monthly amounts.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>CalcNivo</small><p>Use the monthly figures to <a href="https://www.calcnivo.com/rent-affordability-calculator/">check the rent against your budget</a>. Avoid counting the same utility bill twice.</p></article>
+<article><small>ClarityUp 4K</small><p>Keep unedited viewing photos as your record. If a listing looks unusually sharp, see <a href="https://clarityup4k.tryimager.com/use-case/real-estate">which details can change in property photos</a> and verify them in person.</p></article>
+<article><small>TryImager</small><p>Before sharing your own viewing pictures, <a href="https://www.tryimager.com/image-metadata-viewer">inspect the photo metadata</a> for location fields. Check the visible image for addresses too.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,a,b,c,d,e,f)=>{const x=Math.round(((a+b)*n+c)*100)/100,y=Math.round(((d+e)*n+f)*100)/100,diff=Math.round((x-y)*100)/100;return [!diff?'Equal totals':(diff<0?'A':'B')+' costs '+fmt(Math.abs(diff))+' less',[['A per month including setup',fmt(x/n)],['B per month including setup',fmt(y/n)],['Monthly difference before setup',fmt(Math.abs(a+b-d-e))]],[['A full term',x],['B full term',y]],'At '+n+' months, compare the totals with your notes on light, noise and storage.']};</script>
+<script src="worksheet.js"></script></body></html>
