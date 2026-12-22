@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a two-week screenshot tutorial | Studio worksheets</title>
+<meta name="description" content="Allocate captures, annotation and review across two weeks without losing half-finished steps in the totals.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/tutorial-sprint.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 08</small><h1>Plan a two-week screenshot tutorial</h1><p>Allocate captures, annotation and review across two weeks without losing half-finished steps in the totals.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. You can restore the starting values at any time.</p>
+<div class="form"><label><span>Tutorial steps</span><input type="number" min="1" max="20000" step="1" required value="42"><span role="alert"></span></label>
+<label><span>Screens per step</span><input type="number" min="1" max="50" step="1" required value="2"><span role="alert"></span></label>
+<label><span>Minutes per screen</span><input type="number" min="1" max="240" step="1" required value="8"><span role="alert"></span></label>
+<label><span>Review minutes per step</span><input type="number" min="0" max="240" step="1" required value="4"><span role="alert"></span></label>
+<label><span>Other hours in week one</span><input type="number" min="0" max="168" step=".25" required value="34"><span role="alert"></span></label>
+<label><span>Other hours in week two</span><input type="number" min="0" max="168" step=".25" required value="29"><span role="alert"></span></label>
+<label><span>Weekly hour budget</span><input type="number" min="0.25" max="168" step=".25" required value="40"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Count a step only when all of its screenshots and captions are reviewed. Two eight-minute screens and four minutes of review make a 20-minute step. Six available hours in week one fit 18 steps. Change the weekly budget to see whether shifting work to week two resolves a backlog.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>ClarityUp 4K</small><p>Capture at native resolution first. For an old interface that you cannot reopen, check <a href="https://clarityup4k.tryimager.com/use-case/screenshot">how resizing affects small screen text</a> before reusing an enlarged image.</p></article>
+<article><small>TryImager</small><p>Use <a href="https://www.tryimager.com/image-to-text">text extraction from screenshots</a> to draft captions, then verify commands, capitalisation and punctuation against the original.</p></article>
+<article><small>CalcNivo</small><p>Treat the weekly limit as a scheduling input. The <a href="https://www.calcnivo.com/guides/biweekly-vs-weekly-overtime-thresholds/">comparison of weekly and two-week thresholds</a> explains why a combined total can hide one busy week.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,s,t,r,a,b,h)=>{let unit=s*t+r,slots=v=>Math.floor(Math.max(0,h-v)*60/unit),x=Math.min(n,slots(a)),y=Math.min(n-x,slots(b)),left=n-x-y;return [left?left+' steps unassigned':'All steps scheduled',[['Screens to capture',n*s],['Time per step',mins(unit)],['Week one hours',fmt(a+x*unit/60)],['Week two hours',fmt(b+y*unit/60)]],[['Week one steps',x],['Week two steps',y],['Backlog',left]],left?'Reserve another '+mins(left*unit)+' for complete steps.':'Keep spare minutes for corrections and accessibility checks.']};</script>
+<script src="worksheet.js"></script></body></html>
