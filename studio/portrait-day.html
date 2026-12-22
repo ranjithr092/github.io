@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff an event badge photo desk | Studio worksheets</title>
+<meta name="description" content="Compare the time and cost of running parallel portrait stations during a fixed check-in window.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/portrait-day.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 10</small><h1>Staff an event badge photo desk</h1><p>Compare the time and cost of running parallel portrait stations during a fixed check-in window.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>Attendees</span><input type="number" min="1" max="100000" step="1" required value="180"><span role="alert"></span></label>
+<label><span>Expected retakes percent</span><input type="number" min="0" max="100" step="1" required value="10"><span role="alert"></span></label>
+<label><span>Seconds per sitting</span><input type="number" min="1" max="3600" step="1" required value="60"><span role="alert"></span></label>
+<label><span>Stations</span><input type="number" min="1" max="200" step="1" required value="2"><span role="alert"></span></label>
+<label><span>Setup minutes per station</span><input type="number" min="0" max="360" step="1" required value="15"><span role="alert"></span></label>
+<label><span>Window including setup in minutes</span><input type="number" min="1" max="1440" step="1" required value="100"><span role="alert"></span></label>
+<label><span>Hourly rate per operator</span><input type="number" min="0" max="100000" step=".01" required value="20"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>For 180 people and 18 retakes, two desks handle 99 sittings each. At one minute per sitting plus 15 minutes of setup, the last person finishes after 114 minutes. Three desks fit the 100-minute window. This assumes an even queue, one operator per desk and simultaneous setup. Try a slower cycle for a rush of late arrivals.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>TryImager</small><p>Use a test portrait to <a href="https://www.tryimager.com/tools/image-upload-compliance-checker">check pixel dimensions and file size</a> against the badge software limits before opening the queue.</p></article>
+<article><small>ClarityUp 4K</small><p>Keep the original portrait. Check the <a href="https://clarityup4k.tryimager.com/use-case/passport-photo">ID image preparation cautions</a> before resizing a copy. Follow the issuing organisation’s rules and avoid edits to facial features.</p></article>
+<article><small>CalcNivo</small><p>If your staffing agreement uses a premium, <a href="https://www.calcnivo.com/guides/time-and-a-half-vs-double-time-pay/">compare the two rate multipliers</a> on the extra operator hours. These are example rates only.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,p,t,s,z,w,r)=>{const count=Math.ceil(n*(100+p)/100),per=Math.ceil(count/s),finish=z+per*t/60,capacity=Math.floor(Math.max(0,w-z)*60/t),extra=Math.max(0,finish-w)*s/60;return [mins(finish)+' to finish',[['Sittings including retakes',count],['Sittings at busiest desk',per],['Stations needed to fit',capacity?Math.ceil(count/capacity):'Extend the window'],['Extra operator hours',fmt(extra)]],[['Extra time at 1.5×',extra*r*1.5],['Extra time at 2×',extra*r*2]],'Costs cover only overrun time. All operators stay until the busiest desk finishes.']};</script>
+<script src="worksheet.js"></script></body></html>
