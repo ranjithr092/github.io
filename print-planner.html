@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo print planner | Compare crops, print sizes and order costs</title>
+<meta name="description" content="Compare how much of your photo fits a 4×6, 5×7, 8×10 or square print. See the crop, effective PPI and break-even quantity for two print lab quotes.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/print-planner.html">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#162f35;font:17px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:30px 5vw 60px}a{color:#00685e;text-underline-offset:3px}
+h1,h2,h3{line-height:1.14;letter-spacing:-.03em}h1{font-size:clamp(2.4rem,6vw,4rem);margin:28px 0 12px}
+h2{font-size:1.6rem;margin:0 0 15px}p{max-width:70ch}section{margin:26px 0;background:white;border:1px solid #d9dfd9;border-radius:16px;padding:clamp(16px,4vw,30px)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+label,small{font-size:.9rem}label{font-weight:650}input,select,button{font:inherit;color:inherit;background:white;padding:10px;border:1px solid #7e928d;border-radius:7px;display:block;width:100%;margin-top:4px}
+:focus-visible{outline:3px solid #cb6511;outline-offset:3px}button{cursor:pointer;width:auto;background:#143c40;color:white;padding:10px 18px}
+#stage{display:flex;align-items:center;justify-content:center;background:#173940;border-radius:12px;margin:20px 0 8px;height:270px;padding:18px}
+#image{position:relative;background:repeating-linear-gradient(45deg,#cb7542 0 5px,#f1b47f 5px 10px)}
+#keep{background:#9adbc9;position:absolute;inset:0;margin:auto;box-shadow:inset 0 0 0 2px white}
+output{display:block;color:#103c34;background:#e0f3eb;padding:14px;margin:16px 0;border-radius:9px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.9rem;font-variant-numeric:tabular-nums}td,th{padding:9px 3px;border-bottom:1px solid #e0e6e1}tr.active{background:#e0f3eb}footer{font-size:.9rem}small{color:#405b62}
+@media(max-width:480px){main{padding:22px 12px}table{font-size:.79rem}#stage{height:220px}}
+</style>
+</head>
+<body><main>
+<a href="./">← Ranjith R · Web projects</a>
+<h1>Photo print planner</h1>
+<p>How much of the scene will you lose at the edges? Compare paper sizes before placing an order, then see which lab costs less for your batch. You only need the pixel dimensions.</p>
+<noscript>Turn on JavaScript for live calculations. The worked examples below also show the arithmetic.</noscript>
+<section>
+<h2>1. Check the frame</h2>
+<p>Find width and height in your photo’s details. The paper turns to match your photo. The preview assumes a centred, edge-to-edge crop with no extra trim.</p>
+<div class="grid">
+<label>Width in pixels<input id="w" type="number" min="1" max="100000" value="4032"></label>
+<label>Height in pixels<input id="h" type="number" min="1" max="100000" value="3024"></label>
+<label>Paper size in inches<select id="paper"><option>4 × 6</option><option>5 × 7</option><option selected>8 × 10</option><option>8 × 8</option><option>11 × 14</option><option>12 × 18</option></select></label>
+</div>
+<div id="stage" aria-hidden="true"><div id="image"><div id="keep"></div></div></div>
+<small>Green shows the print. Stripes show what gets cut away.</small>
+<output id="summary" aria-live="polite"></output>
+<table><thead><tr><th>Inches</th><th>Area lost</th><th>Pixels/in</th></tr></thead><tbody id="sizes"></tbody></table>
+<p>For example, an 8 × 10 print needs a 5:4 landscape frame. On a 4032 × 3024 photo, keep 3024 × 5 ÷ 4 = 3780 pixels across. That leaves 126 pixels to trim from each side. A 4 × 6 print of the same shot trims the top and bottom instead.</p>
+<p>If a face falls in a striped area, move the frame in <a href="https://www.tryimager.com/tools/crop-image">TryImager’s crop tool</a> or ask the lab to fit the whole photo with borders.</p>
+<p>Pixels per inch (PPI) describe how tightly the available pixels fit onto paper. If the result is below your lab’s recommendation, try a smaller size first. <a href="https://clarityup4k.tryimager.com/use-case/print-300-dpi">ClarityUp 4K’s print guide</a> explains enlargement for a 300 PPI target. Enlargement adds pixels, but it can’t reliably recover missing detail. Inspect a sample before ordering a batch.</p>
+</section>
+<section>
+<h2>2. Compare two lab quotes</h2>
+<p>Use prices for the same size, finish and currency. Include any fixed handling charge in delivery. The starting numbers are examples.</p>
+<label>Copies<input id="qty" type="number" min="1" max="100000" value="30"></label>
+<div class="grid">
+<div><h3>Lab A</h3><label>Price per print<input id="a" min="0" max="100000" type="number" step="0.01" value="0.40"></label><label>Delivery<input id="aa" min="0" max="100000" type="number" step="0.01" value="0"></label></div>
+<div><h3>Lab B</h3><label>Price per print<input id="b" min="0" max="100000" type="number" step="0.01" value="0.25"></label><label>Delivery<input id="bb" min="0" max="100000" type="number" step="0.01" value="6"></label></div>
+</div>
+<output id="total" aria-live="polite"></output>
+<p>With these example rates, Lab B saves 0.15 per print but adds 6.00 for delivery. Divide 6.00 by 0.15 to find the tie at 40 copies. For 41 copies, B wins by 0.15.</p>
+<p>These totals assume constant rates before coupons and tax. If the lab offers two discounts, enter the print subtotal and delivery separately in <a href="https://www.calcnivo.com/discount-calculator/">CalcNivo’s discount calculator</a>. A 20% reduction followed by 10% leaves 72% of the original price.</p>
+</section>
+<button id="reset" type="button">Restore example values</button>
+<footer><p>Built by Ranjith R. The three linked tools are my projects. This planner runs locally without reading your photos.</p></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+function crop(w,h,short,long){
+  const pw=w>=h?long:short, ph=w>=h?short:long;
+  const ppi=Math.min(w/pw,h/ph);
+  const x=Math.min(1,pw*ppi/w), y=Math.min(1,ph*ppi/h);
+  return {x,y,ppi,loss:(100*(1-x*y)).toFixed(1)};
+}
+function frame(){
+  const w=el('w').valueAsNumber,h=el('h').valueAsNumber;
+  const valid=['w','h'].every(k=>el(k).value && el(k).validity.valid);
+  el('image').hidden=!valid;
+  el('sizes').replaceChildren();
+  if(!valid){el('summary').textContent='Use whole pixel dimensions from 1 to 100,000.';return}
+  const scale=Math.min((el('stage').clientWidth-36)/w,(el('stage').clientHeight-36)/h);
+  el('image').style.width=w*scale+'px';
+  el('image').style.height=h*scale+'px';
+  for(const opt of el('paper').options){
+    const {x,y,ppi,loss}=crop(w,h,...opt.value.split(' × ').map(Number));
+    const row=el('sizes').insertRow();
+    for(const v of [opt.value,loss+'%',ppi.toFixed(1)])row.insertCell().textContent=v;
+    if(!opt.selected)continue;
+    row.className='active';
+    el('keep').style.width=x*100+'%';
+    el('keep').style.height=y*100+'%';
+    el('summary').textContent='Keep about '+Math.round(w*x)+' × '+Math.round(h*y)+' pixels at '+ppi.toFixed(1)+' PPI. '+(x<.999999?'Trim about '+Math.round(w*(1-x)/2)+' px from the left and right each.':y<.999999?'Trim about '+Math.round(h*(1-y)/2)+' px from the top and bottom each.':'The aspect ratios match.');
+  }
+}
+function quote(q,a,aa,b,bb){
+  const A=q*a+aa,B=q*b+bb,money=v=>(v/100).toFixed(2);
+  let message='A costs '+money(A)+'. B costs '+money(B)+'. '+(A===B?'The totals match.':(A<B?'A':'B')+' saves '+money(Math.abs(A-B))+'.');
+  if(a!==b){
+    const tie=(bb-aa)/(a-b), cheaper=a<b?'A':'B';
+    if(tie>=1 && Number.isInteger(tie))message+=' Equal cost at '+tie+' '+(tie===1?'copy.':'copies.');
+    message+=' '+cheaper+(tie<1?' is cheaper at every positive quantity.':' is cheaper from '+(Math.floor(tie)+1)+' copies onward.');
+  }
+  return message;
+}
+function order(){
+  const ids=['a','aa','b','bb'];
+  el('total').textContent=['qty',...ids].every(k=>el(k).value && el(k).validity.valid)?
+    quote(el('qty').valueAsNumber,...ids.map(k=>Math.round(el(k).valueAsNumber*100))):
+    'Enter 1 to 100,000 copies and prices from 0 to 100,000 with up to two decimals.';
+}
+function refresh(){frame();order()}
+document.addEventListener('input',refresh);
+window.addEventListener('resize',frame);
+el('reset').onclick=()=>{document.querySelectorAll('input').forEach(i=>i.value=i.defaultValue);el('paper').selectedIndex=2;refresh()};
+refresh();
+</script></body></html>
