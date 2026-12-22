@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote a logo handoff | Studio worksheets</title>
+<meta name="description" content="Separate one-time design work from the time spent testing every size across multiple backgrounds.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/logo-handoff.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 07</small><h1>Quote a logo handoff</h1><p>Separate one-time design work from the time spent testing every size across multiple backgrounds.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>Logo variants</span><input type="number" min="1" max="80" step="1" required value="3"><span role="alert"></span></label>
+<label><span>Sizes per variant</span><input type="number" min="1" max="30" step="1" required value="5"><span role="alert"></span></label>
+<label><span>Backgrounds to test</span><input type="number" min="1" max="15" step="1" required value="2"><span role="alert"></span></label>
+<label><span>Minutes per export</span><input type="number" min="0" max="120" step="1" required value="3"><span role="alert"></span></label>
+<label><span>Minutes per visual check</span><input type="number" min="0" max="120" step="1" required value="2"><span role="alert"></span></label>
+<label><span>One-time setup minutes</span><input type="number" min="0" max="10000" step="1" required value="30"><span role="alert"></span></label>
+<label><span>Standard minutes available</span><input type="number" min="0" max="100000" step="1" required value="120"><span role="alert"></span></label>
+<label><span>Hourly quote</span><input type="number" min="0" max="100000" step=".01" required value="40"><span role="alert"></span></label>
+<label><span>Rush multiplier</span><input type="number" min="1" max="10" step=".1" required value="1.5"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>Three variants in five sizes produce 15 files. Two test backgrounds require 30 inspections, even if the transparent files stay the same. With the sample timings, 15 of 135 minutes fall outside the standard block. This is a project quote using your own agreed rates.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>TryImager</small><p>When a package includes browser icons, <a href="https://www.tryimager.com/favicon-generator">generate favicon sizes</a> from the approved mark and include each delivered size in your count.</p></article>
+<article><small>ClarityUp 4K</small><p>Inspect the same transparent PNG over white and dark grey. The <a href="https://clarityup4k.tryimager.com/use-case/transparent-png">transparent logo guide</a> covers light fringes and flattened backgrounds.</p></article>
+<article><small>CalcNivo</small><p>If you also track paid staff time, <a href="https://www.calcnivo.com/overtime-pay-calculator/">model extra hours separately</a> using the applicable pay terms. A client rush fee does not determine wages.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(n,s,b,e,t,p,a,r,k)=>{const files=n*s,checks=files*b,total=p+files*e+checks*t,extra=Math.max(0,total-a),base=total*r/60,fee=extra*r*(k-1)/60;return [fmt(base+fee)+' quoted total',[['Files to deliver',files],['Background checks',checks],['Time beyond standard block',mins(extra)],['Rush adjustment',fmt(fee)]],[['Setup (min)',p],['Export (min)',files*e],['Checks (min)',checks*t]],'Quote assumes the rush rate applies only beyond your standard block.']};</script>
+<script src="worksheet.js"></script></body></html>
