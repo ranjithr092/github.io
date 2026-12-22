@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price a product photo promotion | Studio worksheets</title>
+<meta name="description" content="Compare campaign costs with the contribution from each discounted sale before booking a shoot.">
+<link rel="canonical" href="https://ranjithr092.github.io/github.io/studio/shop-offer.html">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body><nav><a href="../">Ranjith R · Portfolio</a><a href="./">All worksheets</a></nav>
+<main><header><small>Studio worksheets / 03</small><h1>Price a product photo promotion</h1><p>Compare campaign costs with the contribution from each discounted sale before booking a shoot.</p></header>
+<div class="layout">
+<section class="panel"><h2>Adjust the example</h2>
+<p>Changes stay in your browser. Use one currency throughout.</p>
+<div class="form"><label><span>List price</span><input type="number" min="0" max="100000" step=".01" required value="40"><span role="alert"></span></label>
+<label><span>Discount percent</span><input type="number" min="0" max="100" step=".1" required value="15"><span role="alert"></span></label>
+<label><span>Variable cost per order</span><input type="number" min="0" max="100000" step=".01" required value="21"><span role="alert"></span></label>
+<label><span>Shoot and editing fee</span><input type="number" min="0" max="1000000" step=".01" required value="260"><span role="alert"></span></label>
+<label><span>Expected new orders</span><input type="number" min="0" max="1000000" step="1" required value="35"><span role="alert"></span></label></div>
+<div class="actions"><button id="save" class="primary" disabled>Save CSV</button><button id="print" disabled>Print</button><button id="reset">Reset example</button></div>
+</section>
+<aside aria-live="polite" aria-atomic="true"><small>Working estimate</small>
+<h2 id="title"></h2><div id="details"></div><div class="chart" id="bars"></div><p id="hint"></p>
+<noscript>Enable JavaScript to calculate a custom result. The example below explains the method.</noscript></aside></div>
+<section class="note"><h2>How the example works</h2><p>At a list price of 40 and a 15% discount, each sale brings in 34. Subtracting 21 leaves 13 toward the 260 shoot. Twenty incremental orders pay for the photos. Count only orders that the campaign adds. Include payment fees, packing and delivery subsidies in variable costs.</p></section>
+<h2 class="more">Putting the result to work</h2><div class="steps"><article><small>CalcNivo</small><p>If a coupon stacks with a percentage reduction, <a href="https://www.calcnivo.com/discount-calculator/">compare the actual checkout offers</a> first. Enter the effective sale price with a zero discount here.</p></article>
+<article><small>ClarityUp 4K</small><p>Check the main image against the product before launch. The <a href="https://clarityup4k.tryimager.com/use-case/ecommerce">product photography guide</a> highlights labels and surface details that enlargement can change.</p></article>
+<article><small>TryImager</small><p>For a cutout on a coloured shop page, <a href="https://www.tryimager.com/tools/png-to-webp">make a WebP copy of the PNG</a> and check the transparent edges against the live background.</p></article></div>
+</main><footer><span>Built by Ranjith R. TryImager, ClarityUp 4K and CalcNivo are my projects.</span><a href="./">All worksheets ↑</a></footer>
+<script>const compute=(p,d,v,f,n)=>{let price=Math.round(p*(100-d)),margin=price-Math.round(v*100),cost=Math.round(f*100),goal=margin>0?Math.ceil(cost/margin):null;return [goal===null?'No positive contribution':goal+' orders to cover the shoot',[['Sale price',fmt(price/100)],['Per order after costs',fmt(margin/100)],['Campaign balance',fmt((n*margin-cost)/100)]],[['Shoot fee',f],['Positive contribution',Math.max(0,margin*n/100)]],goal===null?'Review pricing before committing to a fixed fee.':n>=goal?'Your proposed volume covers the fixed fee.':'You need '+(goal-n)+' more orders at the same margin.']};</script>
+<script src="worksheet.js"></script></body></html>
